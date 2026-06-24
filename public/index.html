@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BFHL API — Bajaj Placement Qualifier</title>
-  <meta name="description" content="BFHL Placement Qualifier REST API Explorer — Fibonacci, Prime, LCM, HCF, and AI-powered computations." />
+  <title>BFHL — Hierarchy Explorer</title>
+  <meta name="description" content="Chitkara Full Stack Engineering Challenge — BFHL Hierarchy API Explorer" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Animated background particles -->
   <div class="bg-particles" id="particles"></div>
 
-  <!-- Header -->
   <header class="header">
     <div class="header-inner">
       <div class="logo">
@@ -23,7 +21,7 @@
             <defs><linearGradient id="grad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
           </svg>
         </div>
-        <span class="logo-text">BFHL<span class="logo-accent">.api</span></span>
+        <span class="logo-text">BFHL<span class="logo-accent">.hierarchy</span></span>
       </div>
       <div class="header-status">
         <span class="status-dot" id="statusDot"></span>
@@ -32,84 +30,43 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
-    <div class="hero-badge">Bajaj Placement Qualifier</div>
+    <div class="hero-badge">Chitkara Full Stack Challenge</div>
     <h1 class="hero-title">
-      Powerful API<br/>
+      Hierarchy<br/>
       <span class="gradient-text">Explorer</span>
     </h1>
     <p class="hero-subtitle">
-      Fibonacci series, prime filters, LCM/HCF computation, and AI-powered answers — all from a single endpoint.
+      Enter node relationships (X->Y) to build trees, detect cycles, and explore hierarchical structures.
     </p>
   </section>
 
-  <!-- Main Content -->
   <main class="main">
-    <!-- Operation Selector -->
-    <div class="operation-grid">
-      <button class="op-card active" data-op="fibonacci" id="op-fibonacci">
-        <div class="op-icon">𝑓</div>
-        <span class="op-label">Fibonacci</span>
-        <span class="op-desc">Generate series</span>
-      </button>
-      <button class="op-card" data-op="prime" id="op-prime">
-        <div class="op-icon">ℙ</div>
-        <span class="op-label">Prime</span>
-        <span class="op-desc">Filter primes</span>
-      </button>
-      <button class="op-card" data-op="lcm" id="op-lcm">
-        <div class="op-icon">∧</div>
-        <span class="op-label">LCM</span>
-        <span class="op-desc">Least common</span>
-      </button>
-      <button class="op-card" data-op="hcf" id="op-hcf">
-        <div class="op-icon">∨</div>
-        <span class="op-label">HCF</span>
-        <span class="op-desc">Greatest common</span>
-      </button>
-      <button class="op-card" data-op="AI" id="op-AI">
-        <div class="op-icon">✦</div>
-        <span class="op-label">Gemini AI</span>
-        <span class="op-desc">Ask anything</span>
-      </button>
-    </div>
-
-    <!-- Input / Output Panel -->
     <div class="panel-grid">
-      <!-- Request Panel -->
       <div class="panel request-panel">
         <div class="panel-header">
           <div class="panel-title">
             <span class="panel-dot request-dot"></span>
-            Request
+            Input
           </div>
           <span class="panel-badge">POST /bfhl</span>
         </div>
 
-        <!-- Fibonacci Input -->
-        <div class="input-group" id="input-fibonacci">
-          <label class="input-label" for="fibInput">Enter a positive integer (≤ 1000)</label>
-          <input type="number" class="text-input" id="fibInput" placeholder="e.g. 10" min="1" max="1000" />
-        </div>
-
-        <!-- Array Input (prime, lcm, hcf) -->
-        <div class="input-group hidden" id="input-array">
-          <label class="input-label" for="arrayInput">Enter comma-separated integers</label>
-          <input type="text" class="text-input" id="arrayInput" placeholder="e.g. 2, 3, 5, 7, 10, 15" />
-        </div>
-
-        <!-- AI Input -->
-        <div class="input-group hidden" id="input-AI">
-          <label class="input-label" for="aiInput">Ask a factual question</label>
-          <input type="text" class="text-input" id="aiInput" placeholder="e.g. What is the capital of France?" maxlength="500" />
-          <div class="ai-powered-badge">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6M23 12h-6m-6 0H5"/></svg>
-            <span>Powered by Gemini AI</span>
+        <div class="input-group">
+          <label class="input-label" for="dataInput">Enter node pairs (one per line or comma-separated)</label>
+          <textarea class="text-input textarea-input" id="dataInput" placeholder='A->B, A->C, B->D&#10;X->Y, Y->Z, Z->X&#10;G->H, G->H, G->I' rows="6"></textarea>
+          <div class="input-hint">
+            Format: <code>X->Y</code> where X, Y are single uppercase letters A–Z
           </div>
         </div>
 
-        <!-- Request Preview -->
+        <div class="quick-actions">
+          <button class="action-chip" id="loadExample1">Example 1</button>
+          <button class="action-chip" id="loadExample2">Example 2</button>
+          <button class="action-chip" id="loadExample3">Example 3</button>
+          <button class="action-chip" id="clearInput">Clear</button>
+        </div>
+
         <div class="code-block">
           <div class="code-header">
             <span>JSON Body</span>
@@ -117,11 +74,11 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
-          <pre class="code-content" id="requestPreview">{ "fibonacci": 10 }</pre>
+          <pre class="code-content" id="requestPreview">{\n  "data": []\n}</pre>
         </div>
 
         <button class="send-btn" id="sendBtn">
-          <span class="send-btn-text">Send Request</span>
+          <span class="send-btn-text">Analyze Hierarchy</span>
           <span class="send-btn-loader hidden" id="sendLoader">
             <svg class="spinner" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg>
           </span>
@@ -129,7 +86,6 @@
         </button>
       </div>
 
-      <!-- Response Panel -->
       <div class="panel response-panel">
         <div class="panel-header">
           <div class="panel-title">
@@ -138,6 +94,8 @@
           </div>
           <span class="panel-badge" id="responseStatus">Waiting...</span>
         </div>
+
+        <div id="hierarchiesContainer"></div>
 
         <div class="code-block response-code">
           <div class="code-header">
@@ -149,13 +107,6 @@
           <pre class="code-content response-content" id="responsePreview">// Response will appear here</pre>
         </div>
 
-        <!-- Result Visualization -->
-        <div class="result-visual hidden" id="resultVisual">
-          <div class="result-visual-header">Result</div>
-          <div class="result-visual-body" id="resultBody"></div>
-        </div>
-
-        <!-- Response Time -->
         <div class="response-meta hidden" id="responseMeta">
           <span class="meta-item">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -169,23 +120,16 @@
       </div>
     </div>
 
-    <!-- Quick Examples -->
     <div class="examples-section">
-      <h3 class="examples-title">Quick Examples</h3>
-      <div class="examples-grid">
-        <button class="example-chip" data-op="fibonacci" data-value="10">fibonacci(10)</button>
-        <button class="example-chip" data-op="prime" data-value="1,2,3,4,5,6,7,8,9,10,11,12,13">prime([1..13])</button>
-        <button class="example-chip" data-op="lcm" data-value="4,6,8">lcm(4,6,8)</button>
-        <button class="example-chip" data-op="hcf" data-value="12,18,24">hcf(12,18,24)</button>
-        <button class="example-chip" data-op="fibonacci" data-value="20">fibonacci(20)</button>
-        <button class="example-chip" data-op="prime" data-value="29,31,37,40,41,43,50">prime([29..50])</button>
+      <h3 class="examples-title">Summary</h3>
+      <div class="summary-cards" id="summaryCards">
+        <div class="summary-placeholder">Submit a request to see the summary</div>
       </div>
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
-    <p>Built for Bajaj Placement Qualifier &middot; Powered by Express.js &amp; Gemini AI</p>
+    <p>Chitkara Full Stack Engineering Challenge &middot; BFHL Hierarchy API</p>
   </footer>
 
   <script src="app.js"></script>

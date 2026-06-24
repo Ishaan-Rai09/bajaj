@@ -1,7 +1,9 @@
 const healthController = (req, res) => {
     res.status(200).json({
         is_success: true,
-        official_email: process.env.OFFICIAL_EMAIL || 'not_configured@chitkara.edu.in'
+        user_id: process.env.USER_ID || 'fullname_ddmmyyyy',
+        email_id: process.env.OFFICIAL_EMAIL || 'email@chitkara.edu.in',
+        college_roll_number: process.env.COLLEGE_ROLL_NUMBER || 'roll_number'
     });
 };
 

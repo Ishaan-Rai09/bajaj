@@ -1,123 +1,46 @@
-# BFHL Placement Qualifier REST API
+# BFHL Hierarchy API — Chitkara Full Stack Engineering Challenge
 
-A production-ready REST API for the Bajaj Placement Qualifier. Exposes `/health` and `/bfhl` endpoints for math operations and AI-powered Q&A.
+A REST API that accepts an array of node strings, processes hierarchical relationships, and returns structured insights. Includes a single-page frontend for interactive exploration.
 
 ## Quick Start
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Configure environment
 cp .env.example .env
-# Edit .env with your values
-
-# 3. Start the server
+# Edit .env with your credentials
 npm start
-# Or for development with auto-reload:
-npm run dev
 ```
 
 ## Environment Variables
 
-| Variable         | Description                         |
-| ---------------- | ----------------------------------- |
-| `PORT`           | Server port (default: 3000)         |
-| `NODE_ENV`       | Environment mode (development/prod) |
-| `AI_API_KEY`     | AI API key (Groq)                   |
-| `OFFICIAL_EMAIL` | Your Chitkara email address         |
+| Variable              | Description                         |
+| --------------------- | ----------------------------------- |
+| `PORT`                | Server port (default: 3000)         |
+| `NODE_ENV`            | Environment mode                    |
+| `USER_ID`             | Format: fullname_ddmmyyyy           |
+| `OFFICIAL_EMAIL`      | Your college email address          |
+| `COLLEGE_ROLL_NUMBER` | Your college roll number            |
 
-## API Endpoints
-
-### GET /health
-
-Returns server health status.
-
-```bash
-curl http://localhost:3000/health
-```
-
-**Response:**
-```json
-{
-  "is_success": true,
-  "official_email": "your_email@chitkara.edu.in"
-}
-```
+## API Endpoint
 
 ### POST /bfhl
 
-Performs computation based on a single key. Exactly **one** key must be present.
+Accepts `{ "data": ["A->B", "A->C", "B->D"] }` and returns hierarchies, cycle detection, and summary.
 
-#### Fibonacci
-
-```bash
-curl -X POST http://localhost:3000/bfhl \
-  -H "Content-Type: application/json" \
-  -d '{"fibonacci": 7}'
-```
-
-**Response:** `{ "is_success": true, "official_email": "...", "data": [0,1,1,2,3,5,8] }`
-
-#### Prime Filter
-
-```bash
-curl -X POST http://localhost:3000/bfhl \
-  -H "Content-Type: application/json" \
-  -d '{"prime": [1,2,3,4,5,6,7,8,9,10]}'
-```
-
-**Response:** `{ "is_success": true, "official_email": "...", "data": [2,3,5,7] }`
-
-#### LCM
-
-```bash
-curl -X POST http://localhost:3000/bfhl \
-  -H "Content-Type: application/json" \
-  -d '{"lcm": [4,6,8]}'
-```
-
-**Response:** `{ "is_success": true, "official_email": "...", "data": 24 }`
-
-#### HCF
-
-```bash
-curl -X POST http://localhost:3000/bfhl \
-  -H "Content-Type: application/json" \
-  -d '{"hcf": [12,18,24]}'
-```
-
-**Response:** `{ "is_success": true, "official_email": "...", "data": 6 }`
-
-#### AI Query
-
-```bash
-curl -X POST "http://localhost:3000/bfhl" \
-  -H "Content-Type: application/json" \
-  -d '{"AI": "What is the capital of France?"}'
-```
-
-**Response:** `{ "is_success": true, "official_email": "...", "data": "Paris" }`
-
-## Error Responses
+**Response example:**
 
 ```json
 {
-  "is_success": false,
-  "error": "Descriptive error message"
+  "user_id": "johndoe_17091999",
+  "email_id": "john.doe@college.edu",
+  "college_roll_number": "21CS1001",
+  "hierarchies": [...],
+  "invalid_entries": [...],
+  "duplicate_edges": [...],
+  "summary": { "total_trees": 3, "total_cycles": 1, "largest_tree_root": "A" }
 }
 ```
 
-| Code | Meaning          |
-| ---- | ---------------- |
-| 400  | Invalid input    |
-| 422  | Validation error |
-| 500  | Server error     |
+### GET /health
 
-## Deployment
-
-Deploy to **Vercel**, **Render**, or **Railway**. Ensure environment variables are configured on the platform.
-
-## License
-
-ISC
+Returns server health and identity info.
